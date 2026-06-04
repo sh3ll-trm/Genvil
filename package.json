@@ -1,0 +1,21 @@
+{
+  "name": "genvil",
+  "version": "1.0.0",
+  "description": "Genvil - a realtime fullstack messenger app with a custom Node backend and vanilla frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check public/app.js && node --check scripts/audit-ui.js && node --check scripts/smoke-api.js && node --check scripts/smoke-ws.js && node scripts/audit-ui.js",
+    "smoke:api": "node scripts/smoke-api.js",
+    "smoke:ws": "node scripts/smoke-ws.js"
+  },
+  "keywords": [
+    "messenger",
+    "chat",
+    "websocket",
+    "fullstack"
+  ],
+  "author": "",
+  "license": "MIT"
+}

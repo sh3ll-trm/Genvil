@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14201f">
+    <title>Genvil Messenger</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div id="loginView" class="login-view">
+      <section class="login-stage" aria-hidden="true">
+        <div class="brand-mark">G</div>
+        <div class="stage-copy">
+          <p class="eyebrow">Genvil</p>
+          <h1>Private chats for real people.</h1>
+          <p class="stage-subtitle">Register, add friends by handle, build groups, and keep every conversation moving in realtime.</p>
+        </div>
+        <div class="preview-thread">
+          <div class="preview-message preview-left">
+            <span>@maya</span>
+            Sent you a friend request.
+          </div>
+          <div class="preview-message preview-right">
+            <span>You</span>
+            Accepted. Starting a project group now.
+          </div>
+          <div class="preview-message preview-left compact">
+            <span>@alex</span>
+            Typing, reads, edits, files, and reactions are live.
+          </div>
+        </div>
+      </section>
+
+      <main class="login-panel">
+        <div class="login-card">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h2 id="authTitle">Log in</h2>
+          </div>
+
+          <div class="auth-switch" role="tablist" aria-label="Authentication mode">
+            <button id="loginModeButton" class="active" type="button">Login</button>
+            <button id="registerModeButton" type="button">Register</button>
+          </div>
+
+          <form id="authForm" class="login-form">
+            <label id="nameField" hidden>
+              Display name
+              <input id="nameInput" name="name" type="text" autocomplete="name" maxlength="48" placeholder="Maya Stone">
+            </label>
+            <label>
+              Handle
+              <input id="handleInput" name="handle" type="text" autocomplete="username" maxlength="24" placeholder="maya_stone" required>
+            </label>
+            <label>
+              Password
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="At least 6 characters" required>
+            </label>
+            <button id="authButton" class="primary-button" type="submit">Log in</button>
+            <p id="loginError" class="form-error" role="alert"></p>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <div id="appView" class="app-view" hidden>
+      <aside class="sidebar" aria-label="Conversations">
+        <header class="sidebar-header">
+          <button id="profileButton" class="profile-button" type="button" aria-label="Profile">
+            <span id="meAvatar" class="avatar">G</span>
+            <span class="profile-copy">
+              <strong id="meName">Genvil</strong>
+              <small id="meHandle">@genvil</small>
+            </span>
+          </button>
+          <div class="sidebar-actions">
+            <button id="friendsButton" class="icon-button" type="button" aria-label="Friends">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </button>
+            <button id="newChatButton" class="icon-button" type="button" aria-label="New chat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </button>
+            <button id="settingsButton" class="icon-button" type="button" aria-label="Settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6V20a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-.6 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1H4a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 .6-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6V4a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 .6 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.36.4.68.6 1H20a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-.51 1Z"></path></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 18.2a7.4 7.4 0 1 1 0-14.8 7.4 7.4 0 0 1 0 14.8ZM16.2 16.2 21 21"></path></svg>
+          <input id="conversationSearch" type="search" placeholder="Search chats or messages" autocomplete="off">
+        </div>
+
+        <nav class="filter-tabs" aria-label="Conversation filters">
+          <button class="filter-tab active" type="button" data-filter="all">All</button>
+          <button class="filter-tab" type="button" data-filter="unread">Unread</button>
+          <button class="filter-tab" type="button" data-filter="groups">Groups</button>
+          <button class="filter-tab" type="button" data-filter="archive">Archive</button>
+        </nav>
+
+        <div id="conversationList" class="conversation-list"></div>
+      </aside>
+
+      <main id="chatPanel" class="chat-panel">
+        <section id="emptyState" class="empty-state">
+          <div class="brand-mark small">G</div>
+          <h2>Select a conversation</h2>
+          <p>Add a friend by handle, start a direct chat, or create a group.</p>
+        </section>
+
+        <section id="activeChat" class="active-chat" hidden>
+          <header class="chat-header">
+            <button id="backButton" class="icon-button back-button" type="button" aria-label="Back to conversations">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button id="chatIdentity" class="chat-identity" type="button">
+              <span id="chatAvatar" class="avatar">G</span>
+              <span>
+                <strong id="chatTitle">Genvil</strong>
+                <small id="chatSubtitle">Online</small>
+              </span>
+            </button>
+            <div class="chat-actions">
+              <button id="searchMessagesButton" class="icon-button" type="button" aria-label="Search messages">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 18.2a7.4 7.4 0 1 1 0-14.8 7.4 7.4 0 0 1 0 14.8ZM16.2 16.2 21 21"></path></svg>
+              </button>
+              <button id="infoButton" class="icon-button" type="button" aria-label="Conversation info">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v-6M12 7h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"></path></svg>
+              </button>
+            </div>
+          </header>
+
+          <div id="messageSearchBar" class="message-search-bar" hidden>
+            <input id="messageSearchInput" type="search" placeholder="Search in this conversation">
+            <button id="closeMessageSearchButton" class="icon-button" type="button" aria-label="Close search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+          </div>
+
+          <div id="messageList" class="message-list" aria-live="polite"></div>
+
+          <form id="composerForm" class="composer">
+            <button id="attachButton" class="icon-button" type="button" aria-label="Attach">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.6-8.6 8.6a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 1 1 5.7 5.7l-9.3 9.3a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>
+            </button>
+            <div class="composer-stack">
+              <div id="replyBar" class="reply-bar" hidden></div>
+              <div class="composer-tools">
+                <button id="voiceButton" type="button">Voice</button>
+                <button id="videoButton" type="button">Video</button>
+                <button id="pollButton" type="button">Poll</button>
+                <button id="quizButton" type="button">Quiz</button>
+                <button id="spoilerButton" type="button">Spoiler</button>
+                <button id="scheduleButton" type="button">Schedule</button>
+              </div>
+              <div id="composerMeta" class="composer-meta"></div>
+              <div id="attachmentTray" class="attachment-tray"></div>
+              <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Message"></textarea>
+            </div>
+            <button id="sendButton" class="send-button" type="submit" aria-label="Send">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"></path><path d="M22 2 11 13"></path></svg>
+            </button>
+            <input id="fileInput" type="file" multiple hidden>
+          </form>
+        </section>
+      </main>
+
+      <div id="infoBackdrop" class="info-backdrop" hidden></div>
+      <aside id="infoPanel" class="info-panel" aria-label="Conversation details"></aside>
+    </div>
+
+    <div id="newChatModal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="newChatTitle">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Start</p>
+            <h2 id="newChatTitle">New conversation</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </header>
+        <form id="newConversationForm" class="new-chat-form">
+          <label>
+            Conversation type
+            <select id="conversationTypeInput">
+              <option value="direct">Direct chat</option>
+              <option value="group">Group chat</option>
+              <option value="channel">Channel</option>
+            </select>
+          </label>
+          <label>
+            Group title
+            <input id="groupTitleInput" type="text" maxlength="70" placeholder="Required for groups and channels">
+          </label>
+          <div class="search-wrap modal-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 18.2a7.4 7.4 0 1 1 0-14.8 7.4 7.4 0 0 1 0 14.8ZM16.2 16.2 21 21"></path></svg>
+            <input id="contactSearch" type="search" placeholder="Search friends" autocomplete="off">
+          </div>
+          <div id="selectedContacts" class="selected-contacts"></div>
+          <div id="contactList" class="contact-list"></div>
+          <footer class="modal-footer">
+            <button id="createConversationButton" class="primary-button" type="submit" disabled>Start chat</button>
+          </footer>
+        </form>
+      </section>
+    </div>
+
+    <div id="friendsModal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel wide" role="dialog" aria-modal="true" aria-labelledby="friendsTitle">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Network</p>
+            <h2 id="friendsTitle">Friends</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </header>
+        <div class="friends-layout">
+          <section class="panel-section">
+            <h3>Add by handle</h3>
+            <form id="friendSearchForm" class="inline-form">
+              <input id="friendSearchInput" type="search" placeholder="Search name or handle" autocomplete="off">
+              <button class="primary-button" type="submit">Search</button>
+            </form>
+            <div id="userSearchResults" class="stack-list"></div>
+          </section>
+          <section class="panel-section">
+            <h3>Requests</h3>
+            <div id="friendRequestsList" class="stack-list"></div>
+          </section>
+          <section class="panel-section">
+            <h3>Your friends</h3>
+            <div id="friendsList" class="stack-list"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div id="settingsModal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel wide" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <header class="modal-header">
+          <div>
+            <p class="eyebrow">Control</p>
+            <h2 id="settingsTitle">Settings</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </header>
+        <form id="settingsForm" class="settings-form">
+          <section class="panel-section">
+            <h3>Profile</h3>
+            <div class="profile-photo-editor">
+              <span id="settingsPhotoPreview" class="avatar large">G</span>
+              <input id="settingsPhotoInput" class="photo-input" type="file" accept="image/png,image/jpeg,image/webp">
+              <div class="profile-photo-actions">
+                <label id="choosePhotoButton" class="ghost-button" for="settingsPhotoInput" role="button" tabindex="0">Choose photo</label>
+                <button id="removePhotoButton" class="ghost-button danger" type="button">Remove photo</button>
+                <small>PNG, JPG, or WEBP. Large images are resized before saving.</small>
+              </div>
+            </div>
+            <label>Name<input id="settingsNameInput" type="text" maxlength="48"></label>
+            <label>Handle<input id="settingsHandleInput" type="text" maxlength="24"></label>
+            <label>About<input id="settingsAboutInput" type="text" maxlength="180"></label>
+            <label>New password<input id="settingsPasswordInput" type="password" maxlength="128" placeholder="Leave empty to keep current"></label>
+          </section>
+          <section class="panel-section">
+            <h3>Appearance</h3>
+            <label>Accent color<input id="settingsAccentInput" type="color"></label>
+            <label class="toggle-row"><input id="settingsThemeInput" type="checkbox"> Dark mode</label>
+            <label class="toggle-row"><input id="settingsCompactInput" type="checkbox"> Compact layout</label>
+          </section>
+          <section class="panel-section">
+            <h3>Privacy and composer</h3>
+            <label class="toggle-row"><input id="settingsNotificationsInput" type="checkbox"> Browser notifications</label>
+            <label class="toggle-row"><input id="settingsSoundInput" type="checkbox"> Message sounds</label>
+            <button id="testSoundButton" class="ghost-button" type="button">Test sound</button>
+            <label class="toggle-row"><input id="settingsEnterInput" type="checkbox"> Enter sends message</label>
+            <label class="toggle-row"><input id="settingsOnlineInput" type="checkbox"> Show online status</label>
+            <label class="toggle-row"><input id="settingsReadsInput" type="checkbox"> Send read receipts</label>
+          </section>
+          <section class="panel-section">
+            <h3>Data</h3>
+            <div class="action-row">
+              <button id="exportDataButton" class="ghost-button" type="button">Export data</button>
+              <button id="logoutButton" class="ghost-button danger" type="button">Log out</button>
+              <button id="deleteAccountButton" class="ghost-button danger" type="button">Delete account</button>
+            </div>
+            <div id="blockedUsersList" class="stack-list"></div>
+          </section>
+          <footer class="modal-footer">
+            <span id="settingsStatus" class="form-status"></span>
+            <button class="primary-button" type="submit">Save settings</button>
+          </footer>
+        </form>
+      </section>
+    </div>
+
+    <div id="toolModal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel tool-panel" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle">
+        <header class="modal-header">
+          <div>
+            <p id="toolModalEyebrow" class="eyebrow">Compose</p>
+            <h2 id="toolModalTitle">Tool</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </header>
+        <form id="toolForm" class="tool-form">
+          <div id="toolFields" class="tool-fields"></div>
+          <footer class="modal-footer">
+            <span id="toolStatus" class="form-status"></span>
+            <button id="toolSubmitButton" class="primary-button" type="submit">Apply</button>
+          </footer>
+        </form>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
